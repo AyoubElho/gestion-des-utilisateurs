@@ -1,0 +1,400 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+.page {
+  min-height: 100vh;
+  animation: apparition-page 0.5s ease;
+}
+
+.entete {
+  min-height: 340px;
+  padding: 50px 24px;
+  display: flex;
+  align-items: center;
+  color: #172033;
+  background:
+    linear-gradient(90deg, rgba(245, 247, 251, 0.98) 0%, rgba(245, 247, 251, 0.9) 39%, rgba(245, 247, 251, 0.2) 72%),
+    url("/hero-users.png") center / cover no-repeat;
+}
+
+.entete div,
+.contenu {
+  width: min(1080px, 100%);
+  margin: auto;
+}
+
+.entete div {
+  animation: glisser-bas 0.7s ease;
+}
+
+.petit-titre {
+  margin: 0 0 10px;
+  color: #e45f50;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+  letter-spacing: 0;
+}
+
+.description {
+  max-width: 650px;
+  margin: 14px 0 0;
+  line-height: 1.6;
+}
+
+.contenu {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 24px;
+  padding: 30px 24px;
+}
+
+.formulaire,
+.utilisateur {
+  background: white;
+  border: 1px solid #dde5ee;
+  border-radius: 8px;
+}
+
+.formulaire {
+  height: fit-content;
+  padding: 22px;
+  animation: glisser-haut 0.6s ease;
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.message-erreur {
+  padding: 10px;
+  color: #9b1c1c;
+  background: #ffe5e5;
+  border-radius: 6px;
+  font-weight: bold;
+  animation: apparition-page 0.3s ease;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #172033;
+  background: white;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(23, 32, 51, 0.12);
+  filter: brightness(1.03);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.boutons-formulaire {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.formulaire button {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #0f766e;
+}
+
+.titre-liste {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  animation: glisser-haut 0.6s ease;
+}
+
+.titre-liste h2 {
+  margin: 0;
+}
+
+.titre-liste span {
+  color: #e45f50;
+  font-weight: bold;
+}
+
+.etat-vide {
+  padding: 22px;
+  color: #64748b;
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+}
+
+.utilisateur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+  padding: 18px;
+  animation: glisser-haut 0.45s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.utilisateur:hover {
+  transform: translateY(-4px);
+  border-color: #b8c8d8;
+  box-shadow: 0 12px 25px rgba(23, 32, 51, 0.1);
+}
+
+.utilisateur h3 {
+  margin: 0 0 8px;
+}
+
+.info-utilisateur,
+.utilisateur span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.info-utilisateur {
+  margin: 0 0 9px;
+  color: #526173;
+}
+
+.utilisateur span {
+  color: #e45f50;
+  font-weight: bold;
+}
+
+.actions-utilisateur {
+  display: flex;
+  gap: 10px;
+}
+
+.actions-utilisateur button {
+  padding: 10px 14px;
+}
+
+.actions-utilisateur .bouton-icone {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bouton-icone svg {
+  stroke-width: 2.2;
+}
+
+.bouton-modifier {
+  color: #0f766e;
+  background: #ddf5f1;
+}
+
+.bouton-supprimer {
+  color: #9b1c1c;
+  background: #ffe5e5;
+}
+
+.fond-dialogue {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.42);
+  animation: apparition-fond 0.25s ease;
+}
+
+.dialogue {
+  width: min(370px, 100%);
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+  animation: zoom-dialogue 0.3s ease;
+}
+
+.dialogue-formulaire {
+  width: min(430px, 100%);
+  text-align: left;
+}
+
+.dialogue h2 {
+  margin-bottom: 10px;
+}
+
+.dialogue p {
+  margin: 0 0 20px;
+  color: #526173;
+}
+
+.dialogue button {
+  padding: 12px 28px;
+  color: white;
+  background: #0f766e;
+}
+
+.boutons-dialogue {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dialogue-formulaire .boutons-dialogue {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.dialogue .bouton-secondaire {
+  color: #344054;
+  background: #eef2f6;
+}
+
+.dialogue .bouton-danger {
+  color: white;
+  background: #b42318;
+}
+
+@keyframes apparition-page {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glisser-bas {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glisser-haut {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparition-fond {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-dialogue {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  h1 {
+    font-size: 32px;
+  }
+
+  .contenu {
+    grid-template-columns: 1fr;
+  }
+
+  .utilisateur {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions-utilisateur {
+    width: 100%;
+  }
+
+  .actions-utilisateur .bouton-icone {
+    flex: 0 0 42px;
+  }
+
+  .entete {
+    background:
+      linear-gradient(180deg, rgba(245, 247, 251, 0.98) 0%, rgba(245, 247, 251, 0.86) 58%, rgba(245, 247, 251, 0.22) 100%),
+      url("/hero-users.png") center / cover no-repeat;
+  }
+}

@@ -1,0 +1,181 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{margin=2.5cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue
+}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+
+  {\Large Rapport de TP\par}
+  \vspace{1.5cm}
+
+  {\Huge\bfseries Application de gestion des utilisateurs\par}
+  \vspace{1cm}
+
+  {\Large Express.js, React.js et MySQL\par}
+  \vspace{2cm}
+
+  \rule{0.8\textwidth}{0.5pt}
+  \vspace{1cm}
+
+  {\Large Realise par :\par}
+  \vspace{0.4cm}
+  {\LARGE\bfseries Ayoub El Houani\par}
+
+  \vspace{1cm}
+  \rule{0.8\textwidth}{0.5pt}
+
+  \vfill
+
+  {\large Annee universitaire 2025 - 2026\par}
+  \vspace{0.3cm}
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Ce TP consiste a realiser une application web simple pour gerer les utilisateurs.
+L'application permet d'afficher, ajouter, modifier et supprimer des comptes utilisateurs.
+Elle utilise React.js pour l'interface, Express.js pour le serveur et MySQL pour la base de donnees.
+
+\section{Objectif du projet}
+
+L'objectif principal est de creer une application web complete avec une partie client et une partie serveur.
+Le client envoie des requetes HTTP vers l'API Express.
+Le serveur traite ces requetes et communique avec la base de donnees MySQL.
+Le projet met en pratique les operations CRUD dans un contexte de gestion des comptes.
+
+\section{Technologies utilisees}
+
+\begin{itemize}
+  \item React.js pour creer l'interface utilisateur.
+  \item Express.js pour creer l'API.
+  \item MySQL pour stocker les utilisateurs.
+  \item XAMPP et phpMyAdmin pour gerer la base de donnees.
+  \item Vite pour lancer le projet React.
+  \item Lucide React pour afficher les icones.
+\end{itemize}
+
+\section{Base de donnees}
+
+La base de donnees s'appelle \texttt{gestion\_utilisateurs\_db}.
+Elle contient une table \texttt{utilisateurs}.
+Cette table contient les champs suivants :
+
+\begin{itemize}
+  \item \texttt{id} : identifiant de l'utilisateur.
+  \item \texttt{nom} : nom complet de l'utilisateur.
+  \item \texttt{email} : adresse email unique.
+  \item \texttt{role} : role de l'utilisateur dans l'application.
+\end{itemize}
+
+\section{Architecture du projet}
+
+Le projet est organise en deux parties principales.
+Le dossier \texttt{client} contient le code React.
+Le dossier \texttt{server} contient le code Express.
+
+\begin{itemize}
+  \item \texttt{client/src/App.jsx} : interface principale de l'application.
+  \item \texttt{client/src/main.jsx} : point d'entree de React.
+  \item \texttt{client/src/style.css} : style de l'application.
+  \item \texttt{server/index.js} : serveur Express et routes API.
+  \item \texttt{database.sql} : creation de la base de donnees.
+\end{itemize}
+
+\section{Routes de l'API}
+
+L'API contient les routes suivantes :
+
+\begin{itemize}
+  \item \texttt{GET /api/utilisateurs} : afficher tous les utilisateurs.
+  \item \texttt{GET /api/utilisateurs/:id} : afficher un utilisateur par identifiant.
+  \item \texttt{POST /api/utilisateurs} : ajouter un nouvel utilisateur.
+  \item \texttt{PUT /api/utilisateurs/:id} : modifier un utilisateur.
+  \item \texttt{DELETE /api/utilisateurs/:id} : supprimer un utilisateur.
+\end{itemize}
+
+\section{Principe CRUD}
+
+Le projet suit le principe CRUD, c'est-a-dire les quatre operations principales sur les donnees.
+
+\begin{itemize}
+  \item \textbf{Create} : creation d'un nouvel utilisateur.
+  \item \textbf{Read} : affichage de la liste et lecture d'un utilisateur par id.
+  \item \textbf{Update} : modification d'un utilisateur existant.
+  \item \textbf{Delete} : suppression d'un utilisateur existant.
+\end{itemize}
+
+\section{Fonctionnalites}
+
+L'application permet de gerer les utilisateurs avec une interface simple.
+L'utilisateur peut ajouter un compte avec un nom, un email et un role.
+Le formulaire place a gauche est reserve a la creation des utilisateurs.
+Pour modifier un compte existant, l'utilisateur clique sur le bouton \texttt{Modifier}.
+Un formulaire de modification s'ouvre alors dans une boite de dialogue.
+Avant la suppression, une boite de confirmation est affichee.
+Apres la suppression, un message de succes est affiche.
+Des validations simples controlent les champs obligatoires, le format de l'email et le role choisi.
+Des animations sont ajoutees pour rendre l'interface plus agreable.
+Les boutons, les cartes des utilisateurs et les boites de dialogue ont des effets visuels.
+
+\section{Captures de l'application}
+
+\subsection{Page principale}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/01-accueil.png}
+  \caption{Page principale avec le formulaire d'ajout et la liste des utilisateurs}
+\end{figure}
+
+\subsection{Dialogue de modification}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/02-modification.png}
+  \caption{Formulaire de modification affiche dans une boite de dialogue}
+\end{figure}
+
+\subsection{Confirmation de suppression}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/03-confirmation-suppression.png}
+  \caption{Boite de dialogue pour confirmer la suppression}
+\end{figure}
+
+\subsection{Message apres suppression}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/04-suppression-reussie.png}
+  \caption{Message affiche apres la suppression de l'utilisateur}
+\end{figure}
+
+\section{Conclusion}
+
+Ce projet montre comment creer une application web simple avec React.js, Express.js et MySQL.
+Il permet de comprendre la communication entre le frontend, le backend et la base de donnees.
+L'application realise les operations principales d'un CRUD : ajouter, afficher, modifier et supprimer.
+
+\end{document}
